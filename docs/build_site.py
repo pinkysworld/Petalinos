@@ -46,7 +46,7 @@ T = {
   boss="And then: the hornet", bosst="Big, round and in a very bad mood. If she does get to nibble the flower, nothing is lost: it says “Try again!”, the flower is whole again and you get an extra helper.",
   par="For parents", parl=["Intended for children aged about 5 to 8.", "Hardly any text: symbols and a pointing hand show what to do.", "Wasps are shooed away, never killed. Bees are the good ones.", "The prototype has no ads, no in-app purchases, no links and collects no data. We plan to keep it that way.", "Works by touch in landscape format and also with a mouse."],
   state="Where things stand", statet="There is a first playable prototype with three gardens, each of which can be played a second time as a star round. The game is not available yet, and there is no release date.",
-  shots="Pictures from the prototype", made="Made with Godot Engine.", cookies="This page sets no cookies.", imp="Imprint", priv="Privacy",
+  shots="Pictures from the prototype", made="Made with Godot Engine.", cookies="This page sets no cookies.", imp="Imprint", priv="Website privacy", game="Game privacy policy", gfile="privacy.html",
   alts={"path": "Garden with a gap in the path marked by dashed circles", "build": "Placing a helper beside the path", "play": "Helpers shooing wasps on the path", "hornet": "The hornet makes her entrance", "won": "Sticker reward after winning"}),
 "de": dict(file="de.html", other="index.html", otxt="English", lang="de",
   title="Petalinos: Die Blumenbande – Garten-Tower-Defense für Kinder (in Entwicklung)",
@@ -61,7 +61,7 @@ T = {
   boss="Und dann: die Hornisse", bosst="Groß, rund und richtig schlecht gelaunt. Nascht sie doch an der Blume, ist nichts verloren: Dann heißt es „Nochmal!“, die Blume ist wieder heil und du bekommst einen Helfer dazu.",
   par="Für Eltern", parl=["Gedacht für Kinder von etwa 5 bis 8 Jahren.", "Kaum Text: Symbole und eine zeigende Hand machen vor, was zu tun ist.", "Wespen werden vertrieben, nie getötet. Bienen sind die Guten.", "Der Prototyp enthält keine Werbung, keine In-App-Käufe und keine Links und erhebt keine Daten. So soll es bleiben.", "Bedienung per Finger im Querformat, mit der Maus geht es auch."],
   state="Wie weit ist das Spiel?", statet="Es gibt einen ersten spielbaren Prototyp mit drei Gärten, die sich ein zweites Mal als Sternenrunde spielen lassen. Das Spiel ist noch nicht erhältlich, und es gibt noch keinen Termin.",
-  shots="Bilder aus dem Prototyp", made="Erstellt mit der Godot Engine.", cookies="Diese Seite setzt keine Cookies.", imp="Impressum", priv="Datenschutz",
+  shots="Bilder aus dem Prototyp", made="Erstellt mit der Godot Engine.", cookies="Diese Seite setzt keine Cookies.", imp="Impressum", priv="Datenschutz der Website", game="Datenschutz im Spiel", gfile="datenschutz.html",
   alts={"path": "Garten mit Lücke im Weg, markiert durch gestrichelte Kreise", "build": "Ein Helfer wird neben den Weg gestellt", "play": "Helfer vertreiben Wespen auf dem Weg", "hornet": "Großer Auftritt der Hornisse", "won": "Sticker als Belohnung nach dem Sieg"}),
 }
 CSS = """
@@ -110,11 +110,51 @@ def page(t):
 <section class="b"><div class="wrap two"><div><h2>{t['boss']}</h2><p>{t['bosst']}</p></div>{im('hornet', cls=' class="shot"')}</div></section>
 <section><div class="wrap two"><div><h2>{t['par']}</h2><ul>{''.join(f'<li>{x}</li>' for x in t['parl'])}</ul></div>{im('won', cls=' class="shot"')}</div></section>
 <section class="g"><div class="wrap"><h2>{t['state']}</h2><p class="lead">{t['statet']}</p></div></section></main>
-<footer><div class="wrap"><span>© 2026 <a href="https://minh.systems/">Minh Nguyen Studios</a></span><a href="https://minh.systems/impressum/">{t['imp']}</a><a href="https://minh.systems/datenschutz/">{t['priv']}</a><span>{t['made']}</span><span>{t['cookies']}</span></div></footer>
+<footer><div class="wrap"><span>© 2026 <a href="https://minh.systems/">Minh Nguyen Studios</a></span><a href="https://minh.systems/impressum/">{t['imp']}</a><a href="{t['gfile']}">{t['game']}</a><a href="https://minh.systems/datenschutz/">{t['priv']}</a><span>{t['made']}</span><span>{t['cookies']}</span></div></footer>
 </body></html>
+"""
+
+MAIL = "mip [at] gmx.biz"
+P = {
+"en": dict(file="privacy.html", other="datenschutz.html", otxt="Deutsch", home="index.html", back="← Petalinos", title="Privacy Policy – Petalinos",
+  desc="Privacy policy for the game Petalinos: no ads, no tracking, no accounts, no data collection.", date="As of 22 December 2026",
+  parts=[("In short", "Petalinos has no ads, no in-app purchases, no analytics or tracking tools, no accounts and no server of its own. The game does not send us any personal data."),
+    ("Who is responsible", f'Michel Nguyen, Minh Nguyen Studios. The postal address is in the <a href="https://minh.systems/impressum/">legal notice</a>. Email: {MAIL}'),
+    ("What is stored on the device", "Collected stickers, unfinished gardens, the sound and music settings and the chosen language. The game needs this so that children can carry on later. On Windows the game also writes a technical log file. All of this stays on the device. Uninstalling the Android version deletes the saved game."),
+    ("Internet and permissions", "The Android version asks for no permissions and has no internet access. The game’s data is excluded from Android’s automatic backup. The Windows version sends no data to us either."),
+    ("Children", "Petalinos is made for children. There are no links out of the game, no chat and no way to contact other people. We do not knowingly collect any data from children."),
+    ("The stores", "If you get the game from Google Play or the Microsoft Store, the store handles the download, payment and updates under its own privacy policy. Stores can show us summarised figures, such as downloads or crashes. These do not tell us who you are."),
+    ("If you write to us", "We use your email address and your message only to answer you, and delete them when they are no longer needed for that and no legal duty to keep them applies (Art. 6(1)(b) or (f) GDPR)."),
+    ("Your rights", 'Under the GDPR you have the right to access, rectification, erasure, restriction of processing, data portability and objection, and you can complain to a data protection authority. As we receive no data from the game, this mainly concerns emails to us. Details and the authority responsible for us are in the <a href="https://minh.systems/datenschutz/">privacy policy of our websites</a>, which also covers this page.'),
+    ("Changes", "If the game changes in a way that affects data, we will update this page first.")]),
+"de": dict(file="datenschutz.html", other="privacy.html", otxt="English", home="de.html", back="← Petalinos", title="Datenschutzerklärung – Petalinos",
+  desc="Datenschutzerklärung für das Spiel Petalinos: keine Werbung, kein Tracking, keine Konten, keine Datenerhebung.", date="Stand: 22. Dezember 2026",
+  parts=[("Kurz gesagt", "Petalinos hat keine Werbung, keine In-App-Käufe, keine Analyse- oder Tracking-Werkzeuge, keine Konten und keinen eigenen Server. Das Spiel sendet uns keine personenbezogenen Daten."),
+    ("Wer verantwortlich ist", f'Michel Nguyen, Minh Nguyen Studios. Die Anschrift steht im <a href="https://minh.systems/impressum/">Impressum</a>. E-Mail: {MAIL}'),
+    ("Was auf dem Gerät gespeichert wird", "Gesammelte Sticker, angefangene Gärten, die Einstellungen für Ton und Musik und die gewählte Sprache. Das braucht das Spiel, damit Kinder später weiterspielen können. Unter Windows schreibt das Spiel außerdem eine technische Protokolldatei. Alles bleibt auf dem Gerät. Wird die Android-Version deinstalliert, ist der Spielstand gelöscht."),
+    ("Internet und Berechtigungen", "Die Android-Version verlangt keine Berechtigungen und hat keinen Zugriff auf das Internet. Die Daten des Spiels sind von der automatischen Android-Sicherung ausgenommen. Auch die Windows-Version sendet uns keine Daten."),
+    ("Kinder", "Petalinos ist für Kinder gemacht. Es gibt keine Links aus dem Spiel heraus, keinen Chat und keine Möglichkeit, mit anderen in Kontakt zu treten. Wir erheben wissentlich keine Daten von Kindern."),
+    ("Die Stores", "Wer das Spiel über Google Play oder den Microsoft Store bezieht, für den wickelt der Store Laden, Bezahlen und Updates nach seinen eigenen Datenschutzbestimmungen ab. Die Stores können uns zusammengefasste Zahlen zeigen, etwa zu Downloads oder Abstürzen. Daraus erfahren wir nicht, wer du bist."),
+    ("Wenn du uns schreibst", "Wir verwenden deine E-Mail-Adresse und deine Nachricht nur, um dir zu antworten, und löschen sie, sobald sie dafür nicht mehr nötig sind und keine gesetzliche Aufbewahrungspflicht besteht (Art. 6 Abs. 1 lit. b bzw. f DSGVO)."),
+    ("Deine Rechte", 'Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch und kannst dich bei einer Datenschutzbehörde beschweren. Da wir aus dem Spiel keine Daten erhalten, betrifft das vor allem E-Mails an uns. Einzelheiten und die für uns zuständige Behörde stehen in der <a href="https://minh.systems/datenschutz/">Datenschutzerklärung unserer Websites</a>, die auch für diese Seite gilt.'),
+    ("Änderungen", "Ändert sich am Spiel etwas, das Daten betrifft, passen wir zuerst diese Seite an.")]),
+}
+
+def privacy(L, t):
+    body = "".join(f"<h2>{h}</h2><p>{p}</p>" for h, p in t["parts"])
+    return f"""<!DOCTYPE html>
+<html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t['title']}</title><meta name="description" content="{t['desc']}">
+<link rel="canonical" href="{URL}{t['file']}"><link rel="alternate" hreflang="en" href="{URL}privacy.html"><link rel="alternate" hreflang="de" href="{URL}datenschutz.html">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml"><style>{CSS}
+.doc{{max-width:760px;padding-top:26px;padding-bottom:56px}}.doc h1{{font-size:clamp(28px,5vw,46px);hyphens:auto}}.doc h2{{font-size:23px;margin:30px 0 6px}}.doc nav{{display:flex;justify-content:space-between;font-weight:700}}</style></head><body>
+<main class="wrap doc"><nav><a href="{t['home']}">{t['back']}</a><a href="{t['other']}" hreflang="{'en' if L == 'de' else 'de'}">{t['otxt']}</a></nav>
+<h1>{t['title'].split(' – ')[0]}</h1><p>Petalinos · {t['date']}</p>{body}</main></body></html>
 """
 
 figures()
 for t in T.values():
     open(os.path.join(HERE, t["file"]), "w").write(page(t))
+for L, t in P.items():
+    open(os.path.join(HERE, t["file"]), "w").write(privacy(L, t))
 print("fertig")
