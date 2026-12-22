@@ -3,7 +3,7 @@
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 GFX = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Developer/GartenBastion/assets/gfx")
-URL = "https://minh.systems/GartenBastion/"
+URL = "https://minh.systems/Petalinos/"
 
 def part(n):
     t = open(os.path.join(GFX, n + ".svg")).read()
@@ -34,9 +34,9 @@ def figures():
 
 T = {
 "en": dict(file="index.html", other="de.html", otxt="Deutsch", lang="en",
-  title="GartenBastion – a garden tower defense for children (in development)",
+  title="Petalinos – a garden tower defense for children (in development)",
   desc="A garden game for children in development: lay the path, set up funny garden helpers and shoo the cheeky wasps away from the flower.",
-  badge="In development · working title", h1="Shoo, cheeky wasps!",
+  badge="In development", tag="Shoo, cheeky wasps!",
   lead="The wasps want to nibble the big flower. Lay the garden path, set up funny helpers and send the wasps off in a huff. At the end, the big fat hornet comes buzzing in.",
   how="How it works", steps=[("path", "1. Lay the path", "Path tiles join up by themselves, nothing needs turning. A longer way gives you more time."),
     ("build", "2. Set up helpers", "Tap or drag a helper into the garden. If you change your mind, tap it and place it again."),
@@ -45,13 +45,13 @@ T = {
     ("chamaeleon", "Chameleon", "Snaps with its tongue, then spits the wasp out again. Yuck!"), ("spray", "Scent spray", "A puff of scent for a whole group.")],
   boss="And then: the hornet", bosst="Big, round and in a very bad mood. If she does get to nibble the flower, nothing is lost: it says “Try again!”, the flower is whole again and you get an extra helper.",
   par="For parents", parl=["Intended for children aged about 5 to 8.", "Hardly any text: symbols and a pointing hand show what to do.", "Wasps are shooed away, never killed. Bees are the good ones.", "The prototype has no ads, no in-app purchases, no links and collects no data. We plan to keep it that way.", "Works by touch in landscape format and also with a mouse."],
-  state="Where things stand", statet="There is a first playable prototype with three gardens, each of which can be played a second time as a star round. The game is not available yet, and there is no release date. The name is a working title and may still change.",
+  state="Where things stand", statet="There is a first playable prototype with three gardens, each of which can be played a second time as a star round. The game is not available yet, and there is no release date.",
   shots="Pictures from the prototype", made="Made with Godot Engine.", cookies="This page sets no cookies.", imp="Imprint", priv="Privacy",
   alts={"path": "Garden with a gap in the path marked by dashed circles", "build": "Placing a helper beside the path", "play": "Helpers shooing wasps on the path", "hornet": "The hornet makes her entrance", "won": "Sticker reward after winning"}),
 "de": dict(file="de.html", other="index.html", otxt="English", lang="de",
-  title="GartenBastion – Garten-Tower-Defense für Kinder (in Entwicklung)",
+  title="Petalinos: Die Blumenbande – Garten-Tower-Defense für Kinder (in Entwicklung)",
   desc="Ein Gartenspiel für Kinder in Entwicklung: Weg legen, lustige Gartenhelfer aufstellen und freche Wespen von der Blume vertreiben.",
-  badge="In Entwicklung · Arbeitstitel", h1="Husch, freche Wespen!",
+  badge="In Entwicklung", tag="Husch, freche Wespen!",
   lead="Die Wespen wollen an der großen Blume naschen. Leg den Gartenweg, stell lustige Helfer auf und schick die Wespen beleidigt nach Hause. Zum Schluss brummt die fette Hornisse heran.",
   how="So geht’s", steps=[("path", "1. Weg legen", "Wegplättchen verbinden sich von selbst, nichts muss gedreht werden. Ein Umweg verschafft dir mehr Zeit."),
     ("build", "2. Helfer aufstellen", "Antippen oder in den Garten ziehen. Anders überlegt? Noch einmal antippen und neu hinstellen."),
@@ -60,7 +60,7 @@ T = {
     ("chamaeleon", "Chamäleon", "Schnappt mit der Zunge zu und spuckt die Wespe wieder aus. Bäh!"), ("spray", "Duft-Spray", "Eine Duftwolke für die ganze Gruppe.")],
   boss="Und dann: die Hornisse", bosst="Groß, rund und richtig schlecht gelaunt. Nascht sie doch an der Blume, ist nichts verloren: Dann heißt es „Nochmal!“, die Blume ist wieder heil und du bekommst einen Helfer dazu.",
   par="Für Eltern", parl=["Gedacht für Kinder von etwa 5 bis 8 Jahren.", "Kaum Text: Symbole und eine zeigende Hand machen vor, was zu tun ist.", "Wespen werden vertrieben, nie getötet. Bienen sind die Guten.", "Der Prototyp enthält keine Werbung, keine In-App-Käufe und keine Links und erhebt keine Daten. So soll es bleiben.", "Bedienung per Finger im Querformat, mit der Maus geht es auch."],
-  state="Wie weit ist das Spiel?", statet="Es gibt einen ersten spielbaren Prototyp mit drei Gärten, die sich ein zweites Mal als Sternenrunde spielen lassen. Das Spiel ist noch nicht erhältlich, und es gibt noch keinen Termin. Der Name ist ein Arbeitstitel und kann sich ändern.",
+  state="Wie weit ist das Spiel?", statet="Es gibt einen ersten spielbaren Prototyp mit drei Gärten, die sich ein zweites Mal als Sternenrunde spielen lassen. Das Spiel ist noch nicht erhältlich, und es gibt noch keinen Termin.",
   shots="Bilder aus dem Prototyp", made="Erstellt mit der Godot Engine.", cookies="Diese Seite setzt keine Cookies.", imp="Impressum", priv="Datenschutz",
   alts={"path": "Garten mit Lücke im Weg, markiert durch gestrichelte Kreise", "build": "Ein Helfer wird neben den Weg gestellt", "play": "Helfer vertreiben Wespen auf dem Weg", "hornet": "Großer Auftritt der Hornisse", "won": "Sticker als Belohnung nach dem Sieg"}),
 }
@@ -75,7 +75,7 @@ h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 22px;font-weight:8
 .hero{background:linear-gradient(#a6e0ff 0 62%,#8fd06a 62% 100%);position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;left:-20%;right:-20%;top:57%;height:900px;border-radius:50%;background:var(--grass)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;min-height:620px;padding-top:80px;padding-bottom:48px}
-.lead{font-size:20px;max-width:34em}.badge{display:inline-block;background:var(--cream);border:3px solid var(--wood);border-radius:99px;padding:3px 16px;font-weight:700;font-size:15px}
+.tag{font-size:clamp(24px,3.4vw,34px);line-height:1.2;font-weight:800;color:var(--pink)}.lead{font-size:20px;max-width:34em}.badge{display:inline-block;background:var(--cream);border:3px solid var(--wood);border-radius:99px;padding:3px 16px;font-weight:700;font-size:15px}
 .lang{position:absolute;z-index:3;top:16px;right:22px;background:var(--cream);border-radius:99px;padding:9px 18px;font-weight:700;text-decoration:none;color:var(--ink)}
 .stage{position:relative;aspect-ratio:1;max-width:440px;margin:auto;width:100%}
 .stage .f{position:absolute;inset:16% 4% 0 16%;width:80%}.stage .w{position:absolute;width:32%;animation:bob 3s ease-in-out infinite}
@@ -103,7 +103,7 @@ def page(t):
 <link rel="canonical" href="{URL}{'' if L == 'en' else 'de.html'}"><link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="de" href="{URL}de.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><style>{CSS}</style></head><body>
 <header class="hero"><a class="lang" href="{t['other']}" hreflang="{'en' if L == 'de' else 'de'}">{t['otxt']}</a><div class="wrap"><div>
-<span class="badge">{t['badge']}</span><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p></div>
+<span class="badge">{t['badge']}</span><h1>Petalinos</h1><p class="tag">{t['tag']}</p><p class="lead">{t['lead']}</p></div>
 <div class="stage"><img class="f" src="img/blume.svg" alt="" width="320" height="336"><img class="w w1" src="img/wespe.svg" alt="" width="128" height="128"><img class="w w2" src="img/biene.svg" alt="" width="128" height="128"></div></div></header>
 <main><section><div class="wrap"><h2>{t['how']}</h2><div class="steps">{steps}</div></div></section>
 <section class="g"><div class="wrap"><h2>{t['who']}</h2><div class="helpers">{helpers}</div></div></section>
