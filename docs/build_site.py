@@ -23,10 +23,10 @@ def figures():
     svg("wespe", 128, 128, wings(36, 0, 62) + put("wespe", 0, 0, 128))
     svg("hornisse", 128, 140, wings(38, 0, 62) + put("hornisse", 0, 12, 128))
     svg("biene", 128, 128, wings(34, 4, 58) + put("biene", 0, 0, 128))
-    svg("klatsche", 128, 160, put("klatsche_topf", 14, 52, 104) + put("klatsche", 16, 2, 98))
+    svg("faecher", 128, 160, put("topf", 14, 52, 104) + put("faecher", 13, 2, 102))
     svg("regenwolke", 128, 160, put("pfuetze", 26, 96, 76) + "".join(put("tropfen", x, y, 18) for x, y in ((34, 88), (56, 98), (80, 86))) + put("regenwolke", 8, 4, 112))
     svg("chamaeleon", 128, 160, put("chamaeleon", 0, 24, 128))
-    svg("spray", 128, 160, put("spray", 4, 24, 120))
+    svg("blasendose", 128, 160, put("blasendose", 4, 24, 120))
     pet = "".join(put("blatt_bluete", 96, 4, 128, f'transform="rotate({i * 45} 160 168)"') for i in range(8))
     svg("blume", 320, 336, pet + put("blume_froh", 96, 104, 128))
     for n in ("tor", "busch", "baum", "stern"):
@@ -34,83 +34,92 @@ def figures():
 
 T = {
 "en": dict(file="index.html", other="de.html", otxt="Deutsch", lang="en",
-  title="Petalinos – a garden tower defense for children (in development)",
-  desc="A garden game for children in development: lay the path, set up funny garden helpers and shoo the cheeky wasps away from the flower.",
-  badge="In development", tag="Shoo, cheeky wasps!",
-  lead="The wasps want to nibble the big flower. Lay the garden path, set up funny helpers and send the wasps off in a huff. At the end, the big fat hornet comes buzzing in.",
-  how="How it works", steps=[("path", "1. Lay the path", "Path tiles join up by themselves, nothing needs turning. A longer way gives you more time."),
-    ("build", "2. Set up helpers", "Tap or drag a helper into the garden. If you change your mind, tap it and place it again."),
-    ("play", "3. Shoo!", "The wasps disappear in a puff of cloud and fly off, very offended.")],
-  who="Your garden helpers", helpers=[("klatsche", "Fly swatter", "Swats quickly, one wasp at a time."), ("regenwolke", "Rain cloud", "Makes wings wet, and wet wasps are slow."),
-    ("chamaeleon", "Chameleon", "Snaps with its tongue, then spits the wasp out again. Yuck!"), ("spray", "Scent spray", "A puff of scent for a whole group.")],
-  boss="And then: the hornet", bosst="Big, round and in a very bad mood. If she does get to nibble the flower, nothing is lost: it says “Try again!”, the flower is whole again and you get an extra helper.",
-  par="For parents", parl=["Intended for children aged about 5 to 8.", "Hardly any text: symbols and a pointing hand show what to do.", "Wasps are shooed away, never killed. Bees are the good ones.", "The prototype has no ads, no in-app purchases, no links and collects no data. We plan to keep it that way.", "Works by touch in landscape format and also with a mouse."],
-  state="Where things stand", statet="There is a first playable prototype with three gardens, each of which can be played a second time as a star round. The game is not available yet, and there is no release date.",
-  shots="Pictures from the prototype", made="Made with Godot Engine.", cookies="This page sets no cookies.", imp="Imprint", priv="Website privacy", game="Game privacy policy", gfile="privacy.html",
-  alts={"path": "Garden with a gap in the path marked by dashed circles", "build": "Placing a helper beside the path", "play": "Helpers shooing wasps on the path", "hornet": "The hornet makes her entrance", "won": "Sticker reward after winning"}),
+  title="Petalinos – a garden tower defense game for kids aged 6 to 8",
+  desc="Lay the garden path, place helpers and shoo the cheeky wasps away from the big flower. Six gardens, 24 levels, no ads and no in-app purchases.",
+  head="A garden game for kids aged 6 to 8",
+  lead="The wasps want to nibble the big flower. Kids lay a path through the garden, put helpers next to it and shoo the wasps away.",
+  soon="Petalinos is coming to Android and Windows. We don’t have a date yet.", trailer="Trailer with sound, 52 seconds",
+  how="How to play", steps=[("path", "Lay the path", "The tiles join up on their own. A longer way gives the helpers more time."),
+    ("build", "Place helpers", "Tap one or drag it into the garden. Tap it again to move it."),
+    ("play", "Shoo!", "The wasps vanish in a puff of cloud and fly home in a huff.")],
+  who="The garden helpers", helpers=[("faecher", "Fan", "Quick, and always after one wasp."), ("regenwolke", "Rain cloud", "Wet wings make slow wasps."),
+    ("chamaeleon", "Chameleon", "Catches a wasp with its tongue and spits it out again. Yuck!"), ("blasendose", "Bubble pot", "Wraps a whole group in soap bubbles.")],
+  gard="Six gardens, 24 levels", gardt="Meadow, orchard, pond, moon, pumpkin and magic garden. Each one has four rounds, and every round is a bit trickier than the last.",
+  boss="Here comes the hornet", bosst="She is big, round and grumpy. If she reaches the flower, it says “Try again!” and there is an extra helper for the next go.",
+  won="A meadow full of stickers", wont="Every finished level earns a sticker. Kids can stick it wherever they like on their own meadow.",
+  par="For parents", parl=["For children aged 6 to 8. There is hardly any text to read: a pointing hand shows what to do.", "Nobody loses. A round can be tried again as often as you like, and unfinished gardens are saved.", "The wasps are shooed away, not killed. In a real garden: stay calm and don’t swat.",
+    "No ads, no in-app purchases, no account and no links out of the game.", "The game collects no data and works without internet.", "A calm display setting with less movement.", "34 languages. The full privacy policy in the game is in English and German."],
+  by="A game by", nav="For parents", cookies="This page sets no cookies.", imp="Legal notice", priv="Website privacy", game="Game privacy policy", gfile="privacy.html",
+  alts={"path": "Garden with a gap in the path, marked by dashed circles", "build": "Fans, rain cloud, chameleon and bubble pots along the path in the pumpkin garden", "play": "Helpers shooing wasps in the orchard", "hornet": "The hornet arrives", "won": "Meadow with collected stickers", "pond": "The pond garden with water lilies", "magic": "The magic garden with crystals"}),
 "de": dict(file="de.html", other="index.html", otxt="English", lang="de",
-  title="Petalinos: Die Blumenbande – Garten-Tower-Defense für Kinder (in Entwicklung)",
-  desc="Ein Gartenspiel für Kinder in Entwicklung: Weg legen, lustige Gartenhelfer aufstellen und freche Wespen von der Blume vertreiben.",
-  badge="In Entwicklung", tag="Husch, freche Wespen!",
-  lead="Die Wespen wollen an der großen Blume naschen. Leg den Gartenweg, stell lustige Helfer auf und schick die Wespen beleidigt nach Hause. Zum Schluss brummt die fette Hornisse heran.",
-  how="So geht’s", steps=[("path", "1. Weg legen", "Wegplättchen verbinden sich von selbst, nichts muss gedreht werden. Ein Umweg verschafft dir mehr Zeit."),
-    ("build", "2. Helfer aufstellen", "Antippen oder in den Garten ziehen. Anders überlegt? Noch einmal antippen und neu hinstellen."),
-    ("play", "3. Husch!", "Die Wespen verschwinden in einer Puff-Wolke und fliegen beleidigt davon.")],
-  who="Deine Gartenhelfer", helpers=[("klatsche", "Fliegenklatsche", "Klatscht flott, immer eine Wespe."), ("regenwolke", "Regenwolke", "Macht Flügel nass, und nasse Wespen sind langsam."),
-    ("chamaeleon", "Chamäleon", "Schnappt mit der Zunge zu und spuckt die Wespe wieder aus. Bäh!"), ("spray", "Duft-Spray", "Eine Duftwolke für die ganze Gruppe.")],
-  boss="Und dann: die Hornisse", bosst="Groß, rund und richtig schlecht gelaunt. Nascht sie doch an der Blume, ist nichts verloren: Dann heißt es „Nochmal!“, die Blume ist wieder heil und du bekommst einen Helfer dazu.",
-  par="Für Eltern", parl=["Gedacht für Kinder von etwa 5 bis 8 Jahren.", "Kaum Text: Symbole und eine zeigende Hand machen vor, was zu tun ist.", "Wespen werden vertrieben, nie getötet. Bienen sind die Guten.", "Der Prototyp enthält keine Werbung, keine In-App-Käufe und keine Links und erhebt keine Daten. So soll es bleiben.", "Bedienung per Finger im Querformat, mit der Maus geht es auch."],
-  state="Wie weit ist das Spiel?", statet="Es gibt einen ersten spielbaren Prototyp mit drei Gärten, die sich ein zweites Mal als Sternenrunde spielen lassen. Das Spiel ist noch nicht erhältlich, und es gibt noch keinen Termin.",
-  shots="Bilder aus dem Prototyp", made="Erstellt mit der Godot Engine.", cookies="Diese Seite setzt keine Cookies.", imp="Impressum", priv="Datenschutz der Website", game="Datenschutz im Spiel", gfile="datenschutz.html",
-  alts={"path": "Garten mit Lücke im Weg, markiert durch gestrichelte Kreise", "build": "Ein Helfer wird neben den Weg gestellt", "play": "Helfer vertreiben Wespen auf dem Weg", "hornet": "Großer Auftritt der Hornisse", "won": "Sticker als Belohnung nach dem Sieg"}),
+  title="Petalinos – Tower Defense im Garten für Kinder von 6 bis 8 Jahren",
+  desc="Gartenweg legen, Helfer aufstellen und freche Wespen von der großen Blume verscheuchen. Sechs Gärten, 24 Stufen, keine Werbung und keine In-App-Käufe.",
+  head="Ein Gartenspiel für Kinder von 6 bis 8 Jahren",
+  lead="Die Wespen wollen an der großen Blume naschen. Kinder legen einen Weg durch den Garten, stellen Helfer daneben und verscheuchen sie.",
+  soon="Petalinos kommt für Android und Windows. Einen Termin gibt es noch nicht.", trailer="Trailer mit Ton, 52 Sekunden",
+  how="So wird gespielt", steps=[("path", "Weg legen", "Die Plättchen verbinden sich von selbst. Ein Umweg gibt den Helfern mehr Zeit."),
+    ("build", "Helfer aufstellen", "Antippen oder in den Garten ziehen. Noch mal antippen, und er kann woanders hin."),
+    ("play", "Husch!", "Die Wespen verschwinden in einer Puff-Wolke und fliegen beleidigt nach Hause.")],
+  who="Die Gartenhelfer", helpers=[("faecher", "Fächer", "Flott, aber immer nur hinter einer Wespe her."), ("regenwolke", "Regenwolke", "Nasse Flügel machen Wespen langsam."),
+    ("chamaeleon", "Chamäleon", "Schnappt eine Wespe mit der Zunge und spuckt sie wieder aus. Bäh!"), ("blasendose", "Seifenblasen-Dose", "Hüllt eine ganze Gruppe in Blasen.")],
+  gard="Sechs Gärten, 24 Stufen", gardt="Wiese, Obstgarten, Teichgarten, Mondgarten, Kürbisgarten und Zaubergarten. Jeder hat vier Runden, und jede ist ein bisschen kniffliger als die davor.",
+  boss="Da kommt die Hornisse", bosst="Sie ist groß, rund und schlecht gelaunt. Kommt sie bis zur Blume, heißt es „Nochmal!“, und für den nächsten Versuch gibt es einen Helfer dazu.",
+  won="Eine Wiese voller Sticker", wont="Für jede geschaffte Stufe gibt es einen Sticker. Kinder kleben ihn auf ihrer Wiese dorthin, wo sie möchten.",
+  par="Für Eltern", parl=["Für Kinder von 6 bis 8 Jahren. Zu lesen gibt es kaum etwas: Eine Hand zeigt, was zu tun ist.", "Niemand verliert. Eine Runde lässt sich beliebig oft wiederholen, und angefangene Gärten werden gespeichert.", "Die Wespen werden verscheucht, nicht getötet. Im echten Garten gilt: ruhig bleiben und nicht schlagen.",
+    "Keine Werbung, keine In-App-Käufe, kein Konto und keine Links aus dem Spiel heraus.", "Das Spiel sammelt keine Daten und läuft ohne Internet.", "Ruhige Darstellung mit weniger Bewegung einstellbar.", "34 Sprachen. Die vollständige Datenschutzerklärung im Spiel gibt es auf Deutsch und Englisch."],
+  by="Ein Spiel von", nav="Für Eltern", cookies="Diese Seite setzt keine Cookies.", imp="Impressum", priv="Datenschutz der Website", game="Datenschutz im Spiel", gfile="datenschutz.html",
+  alts={"path": "Garten mit Lücke im Weg, markiert durch gestrichelte Kreise", "build": "Fächer, Regenwolke, Chamäleon und Seifenblasen-Dosen am Weg im Kürbisgarten", "play": "Helfer verscheuchen Wespen im Obstgarten", "hornet": "Die Hornisse kommt", "won": "Wiese mit gesammelten Stickern", "pond": "Der Teichgarten mit Seerosen", "magic": "Der Zaubergarten mit Kristallen"}),
 }
 CSS = """
-:root{--ink:#4a2d1c;--sky:#a6e0ff;--grass:#a5dc62;--cream:#fff8e6;--wood:#c98b4f;--pink:#b8396f;--sun:#ffd23f}
+:root{--ink:#4a2d1c;--sky:#7cc9f5;--grass:#a5dc62;--cream:#fff8e6;--pink:#b8396f}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.6 ui-rounded,"SF Pro Rounded","Nunito",system-ui,"Segoe UI",Roboto,sans-serif}
-img{max-width:100%;height:auto;display:block}.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-a{color:#0b5e86}a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-h1{font-size:clamp(38px,6.4vw,68px);line-height:1.08;margin:14px 0;font-weight:800;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 22px;font-weight:800;text-wrap:balance}h3{margin:14px 0 4px;font-size:22px}p{margin:0 0 12px}
-.hero{background:linear-gradient(#a6e0ff 0 62%,#8fd06a 62% 100%);position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;left:-20%;right:-20%;top:57%;height:900px;border-radius:50%;background:var(--grass)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;min-height:620px;padding-top:80px;padding-bottom:48px}
-.tag{font-size:clamp(24px,3.4vw,34px);line-height:1.2;font-weight:800;color:var(--pink)}.lead{font-size:20px;max-width:34em}.badge{display:inline-block;background:var(--cream);border:3px solid var(--wood);border-radius:99px;padding:3px 16px;font-weight:700;font-size:15px}
-.lang{position:absolute;z-index:3;top:16px;right:22px;background:var(--cream);border-radius:99px;padding:9px 18px;font-weight:700;text-decoration:none;color:var(--ink)}
-.stage{position:relative;aspect-ratio:1;max-width:440px;margin:auto;width:100%}
-.stage .f{position:absolute;inset:16% 4% 0 16%;width:80%}.stage .w{position:absolute;width:32%;animation:bob 3s ease-in-out infinite}
-.w1{left:0;top:2%}.w2{right:0;top:0;animation-delay:-1.4s!important}
-@keyframes bob{50%{translate:14px 12px;rotate:4deg}}@media(prefers-reduced-motion:reduce){.stage .w{animation:none}html{scroll-behavior:auto}}
-section{padding:64px 0}.g{background:#e9f7cf}.b{background:#dff3ff}
-.steps,.helpers{display:grid;gap:24px;grid-template-columns:repeat(3,1fr)}.helpers{grid-template-columns:repeat(4,1fr)}
-.steps img,.shot{border-radius:18px;border:5px solid var(--wood)}
-.helpers div{text-align:center}.helpers img{height:150px;margin:0 auto}
-.two{display:grid;grid-template-columns:1fr 1.25fr;gap:36px;align-items:center}
-ul{padding-left:1.2em;margin:0}li{margin:0 0 10px}li::marker{color:var(--pink)}
-footer{background:var(--ink);color:#fbe9cf;padding:30px 0;font-size:16px}footer a{color:#ffe08a}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
-@media(max-width:820px){.hero .wrap,.two,.steps{grid-template-columns:1fr}.helpers{grid-template-columns:repeat(2,1fr)}.hero .wrap{padding-top:76px;min-height:0}.stage{max-width:300px}section{padding:46px 0}}
+body{margin:0;background:var(--cream);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-weight:800;line-height:1.18;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,46px)}h2{font-size:clamp(27px,3.8vw,38px)}h3{font-size:22px;margin-bottom:.2em}p{margin:0 0 14px}
+img,video{max-width:100%;height:auto;display:block}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:#0b5e86}a:focus-visible,video:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:700}.brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand img{width:42px;height:42px;border-radius:11px}.links{display:flex;gap:20px}
+.hero{background:linear-gradient(var(--sky),#c9ecff);text-align:center;position:relative;overflow:hidden;padding-bottom:150px}
+.logo{width:min(560px,88%);margin:14px auto 18px}.lead{font-size:clamp(18px,2.2vw,21px);max-width:660px;margin:0 auto 16px}
+.soon{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:7px 20px;font-weight:700;margin-bottom:28px}
+.shot{width:100%;border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 rgba(74,45,28,.16);background:#a6e0ff}
+.film{position:relative;z-index:2;max-width:920px;margin:0 auto}.film .cap{margin:12px 0 0;font-size:16px}
+.film .fly{position:absolute;width:104px;z-index:3;pointer-events:none;animation:bob 3.4s ease-in-out infinite}.f1{left:-62px;top:-46px}.f2{right:-56px;top:38%;animation-delay:-1.6s!important}
+.hill{position:absolute;left:-10%;width:120%;bottom:-1px;height:190px}
+@keyframes bob{50%{translate:10px 14px;rotate:5deg}}
+section{padding:60px 0}.grass{background:var(--grass)}.sky{background:#dff3ff}
+.steps{display:grid;gap:26px;grid-template-columns:repeat(3,1fr)}.steps .shot{margin-bottom:16px}
+.cards{display:grid;gap:20px;grid-template-columns:repeat(4,1fr)}.card{background:var(--cream);border:4px solid var(--ink);border-radius:24px;padding:20px 18px;text-align:center}.card img{height:140px;margin:0 auto 12px}.card p{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.feature{display:grid;grid-template-columns:1fr 1.35fr;gap:36px;align-items:center}.feature+.feature{margin-top:52px}.feature.r .txt{order:2}.feature.r{grid-template-columns:1.35fr 1fr}
+.parents{background:#fff;border-block:4px solid var(--ink)}ul{padding-left:1.15em;margin:0;max-width:820px}li{margin:0 0 9px}li::marker{color:var(--pink)}
+footer{text-align:center;padding:36px 0 46px;font-size:16px}footer p{margin:10px 0 0}.studio{display:inline-block;color:var(--ink);text-decoration:none;margin-bottom:16px}.studio img{width:270px;margin:6px auto 0}.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+@media(max-width:1100px){.film .fly{width:76px}.f1{left:-8px;top:-52px}.f2{display:none}}
+@media(max-width:820px){.links{gap:14px;font-size:16px}.steps,.two,.feature,.feature.r{grid-template-columns:1fr}.feature{gap:20px}.feature.r .txt{order:0}.cards{grid-template-columns:repeat(2,1fr);gap:14px}.card{padding:16px 12px}.card img{height:104px}section{padding:44px 0}.hero{padding-bottom:110px}.hill{height:120px}}
+@media(prefers-reduced-motion:reduce){.fly{animation:none!important}html{scroll-behavior:auto}}
 """
 
 def page(t):
     L = "de" if t["lang"] == "de" else "en"
-    im = lambda n, lazy=True, cls="": f'<img src="img/{L}_{n}.jpg" width="1280" height="800" alt="{t["alts"][n]}"{" loading=lazy" if lazy else ""}{cls}>'
+    im = lambda n: f'<img class="shot" src="img/{L}_{n}.jpg" width="1280" height="800" alt="{t["alts"][n]}" loading="lazy">'
     steps = "".join(f"<div>{im(n)}<h3>{h}</h3><p>{p}</p></div>" for n, h, p in t["steps"])
-    helpers = "".join(f'<div><img src="img/{n}.svg" alt="" width="120" height="150"><h3>{h}</h3><p>{p}</p></div>' for n, h, p in t["helpers"])
+    helpers = "".join(f'<div class="card"><img src="img/{n}.svg" alt="" width="112" height="140"><h3>{h}</h3><p>{p}</p></div>' for n, h, p in t["helpers"])
     return f"""<!DOCTYPE html>
 <html lang="{t['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{t['title']}</title><meta name="description" content="{t['desc']}">
 <meta property="og:title" content="{t['title']}"><meta property="og:description" content="{t['desc']}"><meta property="og:type" content="website"><meta property="og:image" content="{URL}img/{L}_play.jpg">
 <link rel="canonical" href="{URL}{'' if L == 'en' else 'de.html'}"><link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="de" href="{URL}de.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><style>{CSS}</style></head><body>
-<header class="hero"><a class="lang" href="{t['other']}" hreflang="{'en' if L == 'de' else 'de'}">{t['otxt']}</a><div class="wrap"><div>
-<span class="badge">{t['badge']}</span><h1>Petalinos</h1><p class="tag">{t['tag']}</p><p class="lead">{t['lead']}</p></div>
-<div class="stage"><img class="f" src="img/blume.svg" alt="" width="320" height="336"><img class="w w1" src="img/wespe.svg" alt="" width="128" height="128"><img class="w w2" src="img/biene.svg" alt="" width="128" height="128"></div></div></header>
+<header class="hero"><div class="wrap"><nav><a class="brand" href="{'./' if L == 'en' else 'de.html'}"><img src="img/icon.svg" alt="" width="42" height="42">Petalinos</a><div class="links"><a href="#eltern">{t['nav']}</a><a href="{t['other']}" hreflang="{'en' if L == 'de' else 'de'}">{t['otxt']}</a></div></nav>
+<img class="logo" src="img/schriftzug.svg" alt="Petalinos" width="1500" height="438"><h1>{t['head']}</h1><p class="lead">{t['lead']}</p><p class="soon">{t['soon']}</p>
+<div class="film"><img class="fly f1" src="img/wespe.svg" alt="" width="128" height="128"><img class="fly f2" src="img/biene.svg" alt="" width="128" height="128"><video class="shot" controls playsinline preload="none" poster="img/{L}_trailer.jpg" width="1280" height="720" aria-label="{t['trailer']}"><source src="img/trailer_{L}.mp4" type="video/mp4"></video><p class="cap">{t['trailer']}</p></div></div>
+<svg class="hill" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q300 0 620 70T1200 50V190H0z" fill="#8fd06a"/><path d="M0 150Q340 60 700 120T1200 110V190H0z" fill="#fff8e6"/></svg></header>
 <main><section><div class="wrap"><h2>{t['how']}</h2><div class="steps">{steps}</div></div></section>
-<section class="g"><div class="wrap"><h2>{t['who']}</h2><div class="helpers">{helpers}</div></div></section>
-<section class="b"><div class="wrap two"><div><h2>{t['boss']}</h2><p>{t['bosst']}</p></div>{im('hornet', cls=' class="shot"')}</div></section>
-<section><div class="wrap two"><div><h2>{t['par']}</h2><ul>{''.join(f'<li>{x}</li>' for x in t['parl'])}</ul></div>{im('won', cls=' class="shot"')}</div></section>
-<section class="g"><div class="wrap"><h2>{t['state']}</h2><p class="lead">{t['statet']}</p></div></section></main>
-<footer><div class="wrap"><span>© 2026 <a href="https://minh.systems/">Minh Nguyen Studios</a></span><a href="https://minh.systems/impressum/">{t['imp']}</a><a href="{t['gfile']}">{t['game']}</a><a href="https://minh.systems/datenschutz/">{t['priv']}</a><span>{t['made']}</span><span>{t['cookies']}</span></div></footer>
+<section class="grass"><div class="wrap"><h2>{t['who']}</h2><div class="cards">{helpers}</div></div></section>
+<section><div class="wrap"><h2>{t['gard']}</h2><p class="intro">{t['gardt']}</p><div class="two">{im('pond')}{im('magic')}</div></div></section>
+<section class="sky"><div class="wrap"><div class="feature"><div class="txt"><h2>{t['boss']}</h2><p>{t['bosst']}</p></div>{im('hornet')}</div><div class="feature r">{im('won')}<div class="txt"><h2>{t['won']}</h2><p>{t['wont']}</p></div></div></div></section>
+<section class="parents" id="eltern"><div class="wrap"><h2>{t['par']}</h2><ul>{''.join(f'<li>{x}</li>' for x in t['parl'])}</ul></div></section></main>
+<footer class="wrap"><a class="studio" href="https://minh.systems/">{t['by']}<img src="img/studio.svg" alt="Minh Nguyen Studios"></a><div class="flinks"><a href="{t['gfile']}">{t['game']}</a><a href="https://minh.systems/datenschutz/">{t['priv']}</a><a href="https://minh.systems/impressum/">{t['imp']}</a></div><p>© 2026 Minh Nguyen Studios. {t['cookies']}</p></footer>
 </body></html>
 """
 
@@ -153,6 +162,7 @@ def privacy(L, t):
 """
 
 figures()
+open(os.path.join(HERE, "img", "schriftzug.svg"), "w").write(open(os.path.join(GFX, "schriftzug.svg")).read())
 for t in T.values():
     open(os.path.join(HERE, t["file"]), "w").write(page(t))
 for L, t in P.items():
