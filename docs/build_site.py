@@ -38,7 +38,7 @@ T = {
   desc="Lay the garden path, place helpers and shoo the cheeky wasps away from the big flower. Six gardens, 24 levels, no ads and no in-app purchases.",
   head="A garden game for kids aged 6 to 8",
   lead="The wasps want to nibble the big flower. Kids lay a path through the garden, put helpers next to it and shoo the wasps away.",
-  soon="Petalinos is coming to Android and Windows. We don’t have a date yet.", trailer="Trailer with sound, 52 seconds",
+  soon="For Windows: €3.99 in Germany, one-time purchase, with a free trial.<br>Android comes later, no date yet.", ms="en", ms_alt="Download from the Microsoft Store", trailer="Trailer with sound, 52 seconds",
   how="How to play", steps=[("path", "Lay the path", "The tiles join up on their own. A longer way gives the helpers more time."),
     ("build", "Place helpers", "Tap one or drag it into the garden. Tap it again to move it."),
     ("play", "Shoo!", "The wasps vanish in a puff of cloud and fly home in a huff.")],
@@ -56,7 +56,7 @@ T = {
   desc="Gartenweg legen, Helfer aufstellen und freche Wespen von der großen Blume verscheuchen. Sechs Gärten, 24 Stufen, keine Werbung und keine In-App-Käufe.",
   head="Ein Gartenspiel für Kinder von 6 bis 8 Jahren",
   lead="Die Wespen wollen an der großen Blume naschen. Kinder legen einen Weg durch den Garten, stellen Helfer daneben und verscheuchen sie.",
-  soon="Petalinos kommt für Android und Windows. Einen Termin gibt es noch nicht.", trailer="Trailer mit Ton, 52 Sekunden",
+  soon="Für Windows: 3,99 € in Deutschland, einmalig, mit kostenloser Testversion.<br>Android kommt später, noch ohne Termin.", ms="de", ms_alt="Vom Microsoft Store herunterladen", trailer="Trailer mit Ton, 52 Sekunden",
   how="So wird gespielt", steps=[("path", "Weg legen", "Die Plättchen verbinden sich von selbst. Ein Umweg gibt den Helfern mehr Zeit."),
     ("build", "Helfer aufstellen", "Antippen oder in den Garten ziehen. Noch mal antippen, und er kann woanders hin."),
     ("play", "Husch!", "Die Wespen verschwinden in einer Puff-Wolke und fliegen beleidigt nach Hause.")],
@@ -82,7 +82,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:12px;paddi
 nav a{white-space:nowrap;color:var(--ink);text-decoration:none;font-weight:700}.brand{display:flex;align-items:center;gap:10px;font-size:20px}.brand img{width:42px;height:42px;border-radius:11px}.links{display:flex;gap:20px}
 .hero{background:linear-gradient(var(--sky),#c9ecff);text-align:center;position:relative;overflow:hidden;padding-bottom:150px}
 .logo{width:min(560px,88%);margin:14px auto 18px}.lead{font-size:clamp(18px,2.2vw,21px);max-width:660px;margin:0 auto 16px}
-.soon{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:7px 20px;font-weight:700;margin-bottom:28px}
+.ms{display:block;width:200px;margin:4px auto 16px}.ms img{width:200px}.ms:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.soon{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:20px;padding:7px 20px;font-weight:700;margin-bottom:46px}
 .shot{width:100%;border:4px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 rgba(74,45,28,.16);background:#a6e0ff}
 .film{position:relative;z-index:2;max-width:920px;margin:0 auto}.film .cap{margin:12px 0 0;font-size:16px}
 .film .fly{position:absolute;width:104px;z-index:3;pointer-events:none;animation:bob 3.4s ease-in-out infinite}.f1{left:-62px;top:-46px}.f2{right:-56px;top:38%;animation-delay:-1.6s!important}
@@ -111,7 +112,7 @@ def page(t):
 <link rel="canonical" href="{URL}{'' if L == 'en' else 'de.html'}"><link rel="alternate" hreflang="en" href="{URL}"><link rel="alternate" hreflang="de" href="{URL}de.html">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml"><style>{CSS}</style></head><body>
 <header class="hero"><div class="wrap"><nav><a class="brand" href="{'./' if L == 'en' else 'de.html'}"><img src="img/icon.svg" alt="" width="42" height="42">Petalinos</a><div class="links"><a href="#eltern">{t['nav']}</a><a href="{t['other']}" hreflang="{'en' if L == 'de' else 'de'}">{t['otxt']}</a></div></nav>
-<img class="logo" src="img/schriftzug.svg" alt="Petalinos" width="1500" height="438"><h1>{t['head']}</h1><p class="lead">{t['lead']}</p><p class="soon">{t['soon']}</p>
+<img class="logo" src="img/schriftzug.svg" alt="Petalinos" width="1500" height="438"><h1>{t['head']}</h1><p class="lead">{t['lead']}</p><a class="ms" href="https://apps.microsoft.com/detail/9NVDCH9370ML?cid=website"><img src="img/ms-store-{t['ms']}.svg" alt="{t['ms_alt']}" width="200" height="55"></a><p class="soon">{t['soon']}</p>
 <div class="film"><img class="fly f1" src="img/wespe.svg" alt="" width="128" height="128"><img class="fly f2" src="img/biene.svg" alt="" width="128" height="128"><video class="shot" controls playsinline preload="none" poster="img/{L}_trailer.jpg" width="1280" height="720" aria-label="{t['trailer']}"><source src="img/trailer_{L}.mp4" type="video/mp4"></video><p class="cap">{t['trailer']}</p></div></div>
 <svg class="hill" viewBox="0 0 1200 190" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q300 0 620 70T1200 50V190H0z" fill="#8fd06a"/><path d="M0 150Q340 60 700 120T1200 110V190H0z" fill="#fff8e6"/></svg></header>
 <main><section><div class="wrap"><h2>{t['how']}</h2><div class="steps">{steps}</div></div></section>
